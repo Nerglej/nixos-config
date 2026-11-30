@@ -89,6 +89,8 @@ let
           "https://jw.org"
           "https://microsoftonline.com"
           "https://github.com"
+          "https://web.whatsapp.com/"
+          "https://whatsapp.com/"
         ];
       };
 
