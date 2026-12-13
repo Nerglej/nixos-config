@@ -10,6 +10,15 @@ let
   inherit (lib) mkOption types;
 
   cfg = config.wil.icons;
+
+  gtk2Location = ".config/gtk-2.0/gtkrc";
+
+  gtkSettings = lib.generators.toINI { } {
+    Settings = {
+      gtk-application-prefer-dark-theme = cfg.prefer-dark-theme;
+      gtk-icon-theme-name = cfg.icon-theme-name;
+    };
+  };
 in
 {
   options.wil.icons = {
@@ -39,16 +48,17 @@ in
     xdg.data.files."icons/${cfg.icon-theme-name}".source =
       "${cfg.icon-theme-package}/share/icons/${cfg.icon-theme-name}";
 
-    rum.misc.gtk = {
-      enable = true;
-      packages = cfg.packages ++ [ cfg.icon-theme-package ];
+    packages = cfg.packages ++ [ cfg.icon-theme-package ];
 
-      gtk2Location = ".config/gtk-2.0/gtkrc";
-
-      settings = {
-        inherit (cfg) icon-theme-name;
-        application-prefer-dark-theme = cfg.prefer-dark-theme;
-      };
+    xdg.config.files = {
+      "gtk-3.0/settings.ini".text = gtkSettings;
+      "gtk-4.0/settings.ini".text = gtkSettings;
     };
+
+    files.${gtk2Location}.text = ''
+      gtk-application-prefer-dark-theme=${lib.boolToString cfg.prefer-dark-theme}
+      gtk-icon-theme-name="${cfg.icon-theme-name}"'';
+
+    environment.sessionVariables.GTK2_RC_FILES = "${config.directory}/${gtk2Location}";
   };
 }

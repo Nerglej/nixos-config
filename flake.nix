@@ -7,10 +7,9 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    hjem.follows = "hjem-rum/hjem";
-
-    hjem-rum.url = "github:snugnug/hjem-rum";
-    hjem-rum.inputs.nixpkgs.follows = "nixpkgs";
+    hjem.url = "github:feel-co/hjem";
+    hjem.inputs.nixpkgs.follows = "nixpkgs";
+    hjem.inputs.nix-darwin.follows = "";
 
     preservation.url = "github:nix-community/preservation";
 

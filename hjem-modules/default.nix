@@ -3,7 +3,6 @@
     hjem.specialArgs = { inherit inputs; };
 
     hjem.extraModules = [
-      inputs.hjem-rum.hjemModules.default
       inputs.noctalia.hjemModules.default
       inputs.mango.hjemModules.default
 
