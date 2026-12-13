@@ -33,19 +33,20 @@ in
   };
 
   config = mkIf cfg.enable {
-    rum.programs.git = {
-      enable = true;
+    packages = [ pkgs.git ];
 
-      ignore = ''
-        .direnv
-      '';
-
-      settings = {
-        user.name = lib.mkIf (cfg.name != null) cfg.name;
-        user.email = lib.mkIf (cfg.email != null) cfg.email;
+    xdg.config.files = {
+      "git/config".source = (pkgs.formats.gitIni { listsAsDuplicateKeys = true; }).generate "config" {
+        user =
+          lib.optionalAttrs (cfg.name != null) { inherit (cfg) name; }
+          // lib.optionalAttrs (cfg.email != null) { inherit (cfg) email; };
 
         init.defaultBranch = cfg.defaultBranch;
       };
+
+      "git/ignore".text = ''
+        .direnv
+      '';
     };
   };
 }

@@ -21,12 +21,13 @@ in
   };
 
   config = mkIf cfg.enable {
-    rum.programs.direnv = {
-      enable = true;
-      package = pkgs.direnv;
-      integrations.nix-direnv.enable = true;
+    packages = [ pkgs.direnv ];
 
-      settings.global.log_format = "%s";
+    xdg.config.files = {
+      "direnv/direnv.toml".source = (pkgs.formats.toml { }).generate "direnv.toml" {
+        global.log_format = "%s";
+      };
+      "direnv/lib/nix-direnv.sh".source = "${pkgs.nix-direnv}/share/nix-direnv/direnvrc";
     };
   };
 }

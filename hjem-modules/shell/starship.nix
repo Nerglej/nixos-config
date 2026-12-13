@@ -1,4 +1,5 @@
 {
+  pkgs,
   lib,
   config,
   ...
@@ -20,51 +21,49 @@ in
   };
 
   config = mkIf cfg.enable {
-    rum.programs.starship = {
-      enable = true;
+    packages = [ pkgs.starship ];
 
-      settings = {
-        add_newline = false;
-        format = lib.concatStrings [
-          "$character  "
-          "$username"
-          "$directory"
-          # "\($vcs\)"
-          "[(\\("
-          "$git_branch"
-          "$git_commit"
-          "$git_state"
-          "$git_metrics"
-          "$git_status"
-          "\\) )](bold blue)"
-        ];
+    xdg.config.files."starship.toml".source = (pkgs.formats.toml { }).generate "starship.toml" {
+      add_newline = false;
+      format = lib.concatStrings [
+        "$character  "
+        "$username"
+        "$directory"
+        # "\($vcs\)"
+        "[(\\("
+        "$git_branch"
+        "$git_commit"
+        "$git_state"
+        "$git_metrics"
+        "$git_status"
+        "\\) )](bold blue)"
+      ];
 
-        git_branch = {
-          style = "bold red";
-          format = "[$branch(:$remote_branch)]($style)";
-        };
-
-        git_status = {
-          style = "bold yellow";
-          format = "[$all_status$ahead_behind]($style)";
-          untracked = "?";
-          stashed = "\\$";
-          modified = "*";
-          staged = "+";
-          # renamed = "";
-          deleted = "-";
-        };
-
-        character = {
-          format = "$symbol";
-          success_symbol = "[➜](bold green)";
-          error_symbol = "[➜](bold red)";
-        };
-
-        # vcs = {
-        #   order = [ "git" ];
-        # };
+      git_branch = {
+        style = "bold red";
+        format = "[$branch(:$remote_branch)]($style)";
       };
+
+      git_status = {
+        style = "bold yellow";
+        format = "[$all_status$ahead_behind]($style)";
+        untracked = "?";
+        stashed = "\\$";
+        modified = "*";
+        staged = "+";
+        # renamed = "";
+        deleted = "-";
+      };
+
+      character = {
+        format = "$symbol";
+        success_symbol = "[➜](bold green)";
+        error_symbol = "[➜](bold red)";
+      };
+
+      # vcs = {
+      #   order = [ "git" ];
+      # };
     };
   };
 }

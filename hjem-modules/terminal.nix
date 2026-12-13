@@ -20,15 +20,14 @@ in
       TERMINAL = "foot";
     };
 
-    rum.programs.foot = {
-      enable = true;
-      settings = {
-        main.font = "CommitMono Nerd Font:size=12";
-        mouse.hide-when-typing = "yes";
+    packages = [ pkgs.foot ];
 
-        colors-dark.alpha = 0.9;
-        colors-light.alpha = 0.8;
-      };
+    xdg.config.files."foot/foot.ini".source = (pkgs.formats.ini { }).generate "foot.ini" {
+      main.font = "CommitMono Nerd Font:size=12";
+      mouse.hide-when-typing = "yes";
+
+      colors-dark.alpha = 0.9;
+      colors-light.alpha = 0.8;
     };
   };
 }

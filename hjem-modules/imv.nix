@@ -16,8 +16,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    rum.programs.imv = {
-      enable = true;
-    };
+    packages = [ pkgs.imv ];
   };
 }
