@@ -40,6 +40,10 @@
 
     librewolf = {
       enable = true;
+      cookieAllow = [
+        "https://numela.dk"
+        "https://github.com"
+      ];
       profiles.optoceutics = {
         id = 0;
         isDefault = true;

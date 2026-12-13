@@ -30,6 +30,7 @@ in
 
       inputs.self.nixosModules."williamj@little"
       inputs.self.nixosModules."optowij@little"
+      inputs.self.nixosModules."bec@little"
 
       ./hardware-configuration.nix
       ./preservation.nix

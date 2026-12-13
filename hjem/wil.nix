@@ -39,6 +39,13 @@
 
     librewolf = {
       enable = true;
+      cookieAllow = [
+        "https://jw.org"
+        "https://numela.dk"
+        "https://github.com"
+        "https://web.whatsapp.com/"
+        "https://whatsapp.com/"
+      ];
       profiles = {
         wil = {
           id = 0;

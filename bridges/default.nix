@@ -1,5 +1,7 @@
 {
   imports = [
+    (./. + "/bec@little.nix")
+
     (./. + "/williamj@emperor.nix")
     (./. + "/williamj@little.nix")
 

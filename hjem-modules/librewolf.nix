@@ -83,16 +83,7 @@ let
         ];
       };
 
-      Cookies = {
-        Allow = [
-          "https://numela.dk"
-          "https://jw.org"
-          "https://microsoftonline.com"
-          "https://github.com"
-          "https://web.whatsapp.com/"
-          "https://whatsapp.com/"
-        ];
-      };
+      Cookies.Allow = cfg.cookieAllow;
 
       Extensions.Locked = [
         "uBlock0@raymondhill.net"
@@ -148,6 +139,13 @@ in
       type = types.bool;
       default = false;
       description = "Add passff-host as a native-messaging host for pass integration.";
+    };
+
+    cookieAllow = mkOption {
+      type = types.listOf types.str;
+      default = [ ];
+      example = [ "https://github.com" ];
+      description = "Sites whose cookies are kept across restarts (Cookies.Allow policy).";
     };
 
     profiles = mkOption {
