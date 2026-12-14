@@ -16,6 +16,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    files."Pictures/Wallpapers".source = ../media/wallpapers;
+    files."Pictures/Wallpapers/Declarative".source = ../media/wallpapers;
   };
 }
