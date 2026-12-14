@@ -1,6 +1,6 @@
 { inputs, ... }:
 let
-  username = "bec";
+  username = "BEC";
   hostname = "little";
 in
 {
@@ -10,7 +10,7 @@ in
       users.users.${username} = {
         uid = 1010;
         isNormalUser = true;
-        description = "William Jelgren";
+        description = "William Jelgren (BEC)";
         initialHashedPassword = "$y$j9T$IvLcdFDsSxdh7NBcbTAkw.$tiCzZHT.X.oahzyMUY5VlHnitvGLZ8/YL7Vty4lXJn3";
         extraGroups = [
           "wheel" # Allows user to run `sudo`
