@@ -42,7 +42,11 @@
       enable = true;
       cookieAllow = [
         "https://numela.dk"
+        "https://optoceutics.com"
+
         "https://github.com"
+        "https://google.com"
+        "https://claude.ai"
       ];
       profiles.optoceutics = {
         id = 0;
