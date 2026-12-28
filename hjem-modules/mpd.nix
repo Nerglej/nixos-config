@@ -122,19 +122,20 @@ in
     mkIf cfg.enable {
       systemd.services.mpd = {
         description = "Music Player Daemon";
-        requires = [ "mpd.socket" ];
+        requires = lib.optional cfg.network.startWhenNeeded "mpd.socket";
         after = [
           "network.target"
           "sound.target"
-          "mpd.socket"
-        ];
+        ]
+        ++ lib.optional cfg.network.startWhenNeeded "mpd.socket";
+        wantedBy = lib.optional (!cfg.network.startWhenNeeded) "default.target";
 
         # create directories if they don't exist
-        preStart = ''${pkgs.bash}/bin/bash -c "${pkgs.coreutils}/bin/mkdir -p '${cfg.dataDir}' '${cfg.playlistDir}'"'';
-        script = "${cfg.package}/bin/mpd --no-daemon ${mpdConf} ${lib.escapeShellArgs cfg.extraArgs}";
+        preStart = ''${pkgs.coreutils}/bin/mkdir -p '${cfg.dataDir}' '${cfg.playlistDir}' '';
 
         serviceConfig = {
           Type = "notify";
+          ExecStart = "${cfg.package}/bin/mpd --no-daemon ${mpdConf} ${lib.escapeShellArgs cfg.extraArgs}";
         };
       };
 
