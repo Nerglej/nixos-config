@@ -30,7 +30,6 @@ in
       inputs.self.nixosModules."optowij@little"
       inputs.self.nixosModules."BEC@little"
 
-      ./hardware-configuration.nix
       ./disko.nix
     ];
   };
@@ -82,6 +81,10 @@ in
       services.upower.enable = true;
 
       hardware = {
+        facter.reportPath = ./facter.json;
+        # Using Network Manager instead
+        facter.detected.dhcp.enable = false;
+
         # Steam
         graphics.enable32Bit = true;
 
