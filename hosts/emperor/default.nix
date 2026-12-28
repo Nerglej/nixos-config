@@ -29,7 +29,6 @@ in
       inputs.self.nixosModules."williamj@emperor"
       inputs.self.nixosModules."opto@emperor"
 
-      ./hardware-configuration.nix
       ./disko.nix
       ./preservation.nix
     ];
@@ -100,6 +99,12 @@ in
       services.flatpak.enable = true;
 
       hardware = {
+        facter.reportPath = ./facter.json;
+        # Uses NetworkManager instead
+        facter.detected.dhcp.enable = false;
+        # Disabled, because NVIDIA
+        facter.detected.graphics.enable = false;
+
         graphics = {
           enable = true;
           # For Steam
