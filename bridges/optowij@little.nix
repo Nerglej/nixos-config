@@ -1,40 +1,38 @@
 { inputs, ... }:
-let
+import ./common.nix { inherit inputs; } {
   username = "optowij";
   hostname = "little";
-in
-{
-  flake.nixosModules."${username}@${hostname}" =
-    { lib, pkgs, ... }:
-    {
-      users.users.${username} = {
-        uid = 1001;
-        isNormalUser = true;
-        description = "William (Optoceutics)";
-        initialHashedPassword = "$6$jgX3WhhNPUW5A371$1u4EI8SW7wIngT5ZxsBw74ITviClPEt59G4ehhK2ZR8Ggak6slWeyn2eeztahUhy8JzyHCRa7y4VztACpk8o20";
-        extraGroups = [
-          "networkmanager" # Allows network management
-          "libvirtd" # Management of virtual machines
-          "adbusers" # ADB access for non-privileged users
-        ];
-      };
+  uid = 1001;
+  description = "William (Optoceutics)";
+  hashedPassword = "$6$jgX3WhhNPUW5A371$1u4EI8SW7wIngT5ZxsBw74ITviClPEt59G4ehhK2ZR8Ggak6slWeyn2eeztahUhy8JzyHCRa7y4VztACpk8o20";
+  profile = ../hjem/opto.nix;
 
-      hjem.clobberByDefault = true;
-      hjem.users.${username} = lib.mkMerge [
-        {
-          enable = true;
-          directory = "/home/${username}";
-          user = username;
-        }
+  extraGroups = [
+    "networkmanager" # Allows network management
+    "libvirtd" # Management of virtual machines
+    "adbusers" # ADB access for non-privileged users
+  ];
 
-        (import ../hjem/opto.nix { inherit inputs pkgs; })
+  persist = with import ./persist.nix; [
+    appState
+    xdgDirs
 
-        {
-          wil.compositor.mango = {
-            enable = true;
-            monitors = import ../hosts/${hostname}/monitors.nix;
-          };
-        }
-      ];
-    };
+    ".local"
+    ".ssh"
+    ".thunderbird"
+  ];
+
+  backup.paths = [
+    "Desktop"
+    "Documents"
+    "Downloads"
+    "Music"
+    "Pictures"
+    "Public"
+    "Videos"
+
+    ".ssh"
+
+    ".config/projectdirs"
+  ];
 }

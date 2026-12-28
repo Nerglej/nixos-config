@@ -1,11 +1,9 @@
+{ lib, ... }:
 {
-  imports = [
-    (./. + "/bec@little.nix")
-
-    (./. + "/williamj@emperor.nix")
-    (./. + "/williamj@little.nix")
-
-    (./. + "/opto@emperor.nix")
-    (./. + "/optowij@little.nix")
-  ];
+  # Imports every bridge in this directory.
+  imports = map (file: ./. + "/${file}") (
+    lib.filter (file: lib.hasInfix "@" file && lib.hasSuffix ".nix" file) (
+      lib.attrNames (builtins.readDir ./.)
+    )
+  );
 }

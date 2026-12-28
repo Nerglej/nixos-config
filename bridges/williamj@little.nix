@@ -1,69 +1,45 @@
 { inputs, ... }:
-let
+import ./common.nix { inherit inputs; } {
   username = "williamj";
   hostname = "little";
-in
-{
-  flake.nixosModules."${username}@${hostname}" =
-    { lib, pkgs, ... }:
-    {
-      users.users.${username} = {
-        uid = 1000;
-        isNormalUser = true;
-        description = "William Jelgren";
-        initialHashedPassword = "$y$j9T$fPpXS6E5PNBovyjWxU8hL.$R.Yk8esUJuCR333nL8JmvXPiZawKizyYp8dXU9r6DD1";
-        extraGroups = [
-          "wheel" # Allows user to run `sudo`
-          "networkmanager" # Allows network management
-          "libvirtd" # Management of virtual machines
-        ];
-        openssh.authorizedKeys.keys = [
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIElU3Z+2DyeacMQmnMsLoqciaKboKddIwv/LYrWbL2K5 williamj@emperor"
-        ];
-      };
+  uid = 1000;
+  description = "William Jelgren";
+  hashedPassword = "$y$j9T$fPpXS6E5PNBovyjWxU8hL.$R.Yk8esUJuCR333nL8JmvXPiZawKizyYp8dXU9r6DD1";
+  profile = ../hjem/wil.nix;
 
-      hjem.clobberByDefault = true;
-      hjem.users.${username} = lib.mkMerge [
-        {
-          enable = true;
-          directory = "/home/${username}";
-          user = username;
-        }
+  extraGroups = [
+    "wheel" # Allows user to run `sudo`
+    "networkmanager" # Allows network management
+    "libvirtd" # Management of virtual machines
+  ];
 
-        (import ../hjem/wil.nix { inherit inputs pkgs; })
+  authorizedKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIElU3Z+2DyeacMQmnMsLoqciaKboKddIwv/LYrWbL2K5 williamj@emperor"
+  ];
 
-        {
-          wil.compositor.mango = {
-            enable = true;
-            monitors = import ../hosts/${hostname}/monitors.nix;
-          };
-        }
-      ];
+  persist = with import ./persist.nix; [
+    appState
+    xdgDirs
 
-      preservation.preserveAt."/persistent".users.${username} = {
-        directories = [
-          ".cache"
-          ".config"
+    ".local"
+    ".ssh"
+    ".steam"
+    ".thunderbird"
 
-          ".gnupg"
-          ".librewolf"
-          ".mozilla"
-          ".password-store"
-          ".ssh"
-          ".steam"
-          ".thunderbird"
+    "Zealand"
+  ];
 
-          "Desktop"
-          "Documents"
-          "Downloads"
-          "Music"
-          "Pictures"
-          "Projects"
-          "Videos"
-          "Zealand"
-        ];
+  backup.paths = [
+    "Desktop"
+    "Documents"
+    "Downloads"
+    "Music"
+    "Pictures"
+    "Public"
+    "Videos"
 
-        files = [ ];
-      };
-    };
+    ".ssh"
+
+    ".config/projectdirs"
+  ];
 }

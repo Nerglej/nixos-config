@@ -124,8 +124,6 @@ in
       services.xserver.videoDrivers = [ "nvidia" ];
 
       environment.systemPackages = with pkgs; [
-        unstable.ollama-cuda
-
         # manages physical display stuff
         ddcutil
       ];
