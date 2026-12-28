@@ -5,13 +5,34 @@
 }:
 let
   inherit (lib.modules) mkIf;
-  inherit (lib.options) mkEnableOption;
+  inherit (lib.options) mkEnableOption mkOption;
+  inherit (lib) types;
 
   cfg = config.wil.noctalia;
+
+  idleBehavior = action: timeout: {
+    inherit action;
+    enabled = timeout != null;
+    timeout = if timeout == null then 0 else timeout;
+  };
 in
 {
   options.wil.noctalia = {
     enable = mkEnableOption "noctalia";
+
+    idle = {
+      lockAfter = mkOption {
+        type = types.nullOr types.ints.positive;
+        default = 300;
+        description = "Seconds of inactivity before locking the screen. null disables.";
+      };
+
+      screenOffAfter = mkOption {
+        type = types.nullOr types.ints.positive;
+        default = 450;
+        description = "Seconds of inactivity before turning the monitors off (counted from going idle, not from the lock). null disables.";
+      };
+    };
   };
 
   config = mkIf cfg.enable {
@@ -107,6 +128,11 @@ in
               countdown_seconds = 5;
             }
           ];
+        };
+
+        idle.behavior = {
+          lock = idleBehavior "lock" cfg.idle.lockAfter;
+          screen-off = idleBehavior "screen_off" cfg.idle.screenOffAfter;
         };
 
         shell.greeter_sync = {

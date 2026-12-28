@@ -18,7 +18,11 @@
     };
 
     # Compositor and co
-    noctalia.enable = true;
+    noctalia = {
+      enable = true;
+      idle.lockAfter = 120;
+      idle.screenOffAfter = 240;
+    };
     bemenu.enable = true;
     screenshots.enable = true;
     wallpapers.enable = true;
