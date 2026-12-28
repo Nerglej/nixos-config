@@ -31,7 +31,6 @@ import ./common.nix { inherit inputs; } {
     ".local"
     ".ssh"
     ".steam"
-    ".thunderbird"
     ".var" # flatpacks
 
     "Public"

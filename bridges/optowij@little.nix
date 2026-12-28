@@ -19,7 +19,6 @@ import ./common.nix { inherit inputs; } {
 
     ".local"
     ".ssh"
-    ".thunderbird"
   ];
 
   backup.paths = [

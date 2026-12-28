@@ -26,7 +26,6 @@ let
   # Directories whose contents must stay unreadable to other users.
   privateDirs = [
     ".ssh"
-    ".thunderbird"
   ];
 in
 {

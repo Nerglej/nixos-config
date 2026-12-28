@@ -24,7 +24,6 @@ import ./common.nix { inherit inputs; } {
     ".local"
     ".ssh"
     ".steam"
-    ".thunderbird"
 
     "Zealand"
   ];
