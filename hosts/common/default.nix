@@ -48,6 +48,8 @@
       imports = [
         inputs.hjem.nixosModules.default
         inputs.self.nixosModules.wil-hjem
+        inputs.preservation.nixosModules.default
+        ./preservation.nix
       ];
 
       environment.systemPackages = with pkgs; [

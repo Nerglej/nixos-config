@@ -1,23 +1,6 @@
+# Preservation specific to emperor; shared entries are in ../common/preservation.nix.
 {
-  preservation = {
-    enable = false;
-
-    preserveAt."/persistent" = {
-      files = [
-        {
-          file = "/etc/machine-id";
-          initrd = true;
-        }
-      ];
-
-      directories = [
-        "/etc/nixos"
-        "/var/lib/bluetooth"
-        {
-          directory = "/var/lib/nixos";
-          initrd = true;
-        }
-      ];
-    };
-  };
+  preservation.preserveAt."/persistent".directories = [
+    "/var/lib/flatpak" # system-wide flatpak installs
+  ];
 }

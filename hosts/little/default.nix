@@ -14,8 +14,6 @@ in
     specialArgs = { inherit inputs; };
 
     modules = [
-      inputs.preservation.nixosModules.default
-
       inputs.self.nixosModules.commonModule
       inputs.self.nixosModules.littleModule
 
@@ -33,7 +31,6 @@ in
       inputs.self.nixosModules."BEC@little"
 
       ./hardware-configuration.nix
-      ./preservation.nix
     ];
   };
 

@@ -14,8 +14,6 @@ in
     specialArgs = { inherit inputs; };
 
     modules = [
-      inputs.preservation.nixosModules.default
-
       inputs.nixos-ddcci-nvidia.nixosModules.default
 
       inputs.self.nixosModules.commonModule
