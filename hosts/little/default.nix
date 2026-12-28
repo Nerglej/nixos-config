@@ -84,6 +84,9 @@ in
         facter.reportPath = ./facter.json;
         # Using Network Manager instead
         facter.detected.dhcp.enable = false;
+        # The ELAN fingerprint sensor (04f3:0903) is too unreliable to enroll
+        # I'm disabling it just for the cleanliness of it.
+        hardware.facter.detected.fingerprint.enable = false;
 
         # Steam
         graphics.enable32Bit = true;
