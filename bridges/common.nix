@@ -22,6 +22,12 @@
 # The repo is a local, unencrypted one at /var/lib/borgbackup/<username>.
 let
   home = "/home/${username}";
+
+  # Directories whose contents must stay unreadable to other users.
+  privateDirs = [
+    ".ssh"
+    ".thunderbird"
+  ];
 in
 {
   flake.nixosModules."${username}@${hostname}" =
@@ -57,7 +63,17 @@ in
       ];
 
       preservation.preserveAt."/persistent".users.${username} = {
-        directories = lib.flatten persist;
+        # Preservation applies a mode on the persistent side too (default 0755).
+        directories = map (
+          directory:
+          if lib.elem directory privateDirs then
+            {
+              inherit directory;
+              mode = "0700";
+            }
+          else
+            directory
+        ) (lib.flatten persist);
         files = [ ];
       };
 

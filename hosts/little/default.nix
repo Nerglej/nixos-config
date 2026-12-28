@@ -31,6 +31,7 @@ in
       inputs.self.nixosModules."BEC@little"
 
       ./hardware-configuration.nix
+      ./disko.nix
     ];
   };
 

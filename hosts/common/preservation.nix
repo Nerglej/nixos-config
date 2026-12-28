@@ -2,6 +2,11 @@
 # ../../bridges.
 { config, lib, ... }:
 let
+  private = directory: {
+    inherit directory;
+    mode = "0700";
+  };
+
   # Host keys are symlinked so sshd can create them on first boot.
   sshHostKeys = lib.concatMap (key: [
     {
@@ -38,21 +43,42 @@ in
       ]
       ++ sshHostKeys;
 
+      # Preservation sets owner and mode on the persistent side,
+      # so anything that differs must be stated here.
       directories = [
         {
           directory = "/var/lib/nixos"; # uid/gid allocations
           inInitrd = true;
         }
+        (private "/etc/NetworkManager/system-connections") # Wi-Fi, VPNs
+        (private "/var/lib/bluetooth") # paired devices
+        (private "/var/lib/private") # state of DynamicUser services
+        (private "/var/lib/tailscale") # node identity and login
         {
-          directory = "/etc/NetworkManager/system-connections"; # Wi-Fi, VPNs
-          mode = "0700";
+          directory = "/var/lib/AccountsService"; # user icons and settings
+          mode = "0775";
         }
-        "/var/lib/bluetooth" # paired devices
+        {
+          directory = "/var/lib/noctalia-greeter"; # last selected user
+          user = "greeter";
+          group = "greeter";
+          mode = "0750";
+        }
+        {
+          directory = "/var/lib/systemd/timesync"; # last known clock
+          user = "systemd-timesync";
+          group = "systemd-timesync";
+        }
+        "/var/lib/NetworkManager" # secret_key (stable addresses), leases
         "/var/lib/borgbackup" # backup repos from ../../bridges
+        "/var/lib/containers" # root podman images and containers
         "/var/lib/cups" # printers
         "/var/lib/libvirt" # VM definitions and disk images
+        "/var/lib/systemd/backlight"
+        "/var/lib/systemd/coredump"
+        "/var/lib/systemd/linger"
+        "/var/lib/systemd/rfkill"
         "/var/lib/systemd/timers" # so `Persistent=` timers survive reboots
-        "/var/lib/tailscale" # node identity and login
         "/var/log"
       ];
     };

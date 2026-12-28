@@ -30,6 +30,7 @@ in
       inputs.self.nixosModules."opto@emperor"
 
       ./hardware-configuration.nix
+      ./disko.nix
       ./preservation.nix
     ];
   };

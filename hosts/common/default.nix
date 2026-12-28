@@ -48,6 +48,7 @@
       imports = [
         inputs.hjem.nixosModules.default
         inputs.self.nixosModules.wil-hjem
+        inputs.disko.nixosModules.disko
         inputs.preservation.nixosModules.default
         ./preservation.nix
       ];
