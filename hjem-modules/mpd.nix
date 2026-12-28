@@ -59,6 +59,19 @@ in
         default = 6600;
       };
 
+      enableTcp = mkOption {
+        type = types.bool;
+        default = !cfg.network.startWhenNeeded;
+        defaultText = lib.literalExpression "!config.wil.mpd.network.startWhenNeeded";
+        description = ''
+          Whether to listen on TCP (`listenAddress`:`port`) in addition to
+          the per-user Unix socket at {file}`$XDG_RUNTIME_DIR/mpd/socket`.
+          TCP ports are shared by all users on the machine, so leave this
+          off when several users run their own MPD. The Unix socket needs
+          `startWhenNeeded`.
+        '';
+      };
+
       startWhenNeeded = mkOption {
         type = types.bool;
         default = false;
@@ -108,10 +121,10 @@ in
         state_file          "${cfg.dataDir}/state"
         sticker_file        "${cfg.dataDir}/sticker.sql"
       ''
-      + lib.optionalString (cfg.network.listenAddress != "any") ''
+      + lib.optionalString (cfg.network.enableTcp && cfg.network.listenAddress != "any") ''
         bind_to_address     "${cfg.network.listenAddress}"
       ''
-      + lib.optionalString (cfg.network.port != 6600) ''
+      + lib.optionalString (cfg.network.enableTcp && cfg.network.port != 6600) ''
         port                "${toString cfg.network.port}"
       ''
       + lib.optionalString (cfg.extraConfig != "") ''
@@ -120,6 +133,11 @@ in
       mpdConf = pkgs.writeText "mpd.conf" mpdConfig;
     in
     mkIf cfg.enable {
+      # mpc, rmpc, ncmpcpp etc. read MPD_HOST before their own config.
+      environment.sessionVariables.MPD_HOST = mkIf cfg.network.startWhenNeeded (
+        lib.mkDefault "$XDG_RUNTIME_DIR/mpd/socket"
+      );
+
       systemd.services.mpd = {
         description = "Music Player Daemon";
         requires = lib.optional cfg.network.startWhenNeeded "mpd.socket";
@@ -149,10 +167,7 @@ in
                 else
                   "${cfg.network.listenAddress}:${toString cfg.network.port}";
             in
-            [
-              listen
-              "%t/mpd/socket"
-            ];
+            [ "%t/mpd/socket" ] ++ lib.optional cfg.network.enableTcp listen;
 
           Backlog = 5;
           KeepAlive = true;
