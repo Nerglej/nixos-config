@@ -43,6 +43,8 @@ in
       # Compose
       XCOMPOSEFILE = "${XDG_CONFIG_HOME}/X11/xcompose";
       XCOMPOSECACHE = "${XDG_CACHE_HOME}/X11/xcompose";
+      # NVIDIA's stinkin' cuda cache
+      CUDA_CACHE_PATH = "${XDG_CACHE_HOME}/nv";
     };
 
     # NPM xdg patches
